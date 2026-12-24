@@ -68,7 +68,7 @@ export default function Upload() {
   return (
     <div className="upload-container">
       <form onSubmit={handleSubmit}>
-        <input type="file" onChange={handleChange} className="file-input" />
+        <input type="file" accept="image/jpeg,image/png" onChange={handleChange} className="file-input" />
         <button type="submit" className="modern-btn upload-btn">Upload</button>
         <div className="message">{message}</div>
       </form>
