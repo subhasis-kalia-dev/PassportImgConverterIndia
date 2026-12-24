@@ -13,12 +13,12 @@ export const config = {
 
 const s3 = new S3Client({
   region: process.env.AWS_REGION,
-  // Without these settings, the SDK looks for credentials in the usual AWS places
+  // Use only these two settings. Hosts such as Vercel can set their own AWS_SESSION_TOKEN,
+  // which must not be mixed with this app's keys.
   ...(process.env.AWS_ACCESS_KEY_ID && {
     credentials: {
       accessKeyId: process.env.AWS_ACCESS_KEY_ID,
       secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-      sessionToken: process.env.AWS_SESSION_TOKEN,
     },
   }),
 });
@@ -29,9 +29,12 @@ const allowUpload = createLimiter({
 });
 
 // Behind a proxy, the visitor's address is the last one the proxy added.
-// Only turn this on if a proxy is really there, because the header can be faked.
+// Only trust it if a proxy is really there, because the header can be faked.
+// Vercel sets VERCEL=1 by itself.
+const behindProxy = process.env.TRUST_PROXY === 'true' || process.env.VERCEL === '1';
+
 function visitorAddress(req) {
-  if (process.env.TRUST_PROXY === 'true') {
+  if (behindProxy) {
     const last = String(req.headers['x-forwarded-for'] ?? '').split(',').pop().trim();
     if (last) return last;
   }

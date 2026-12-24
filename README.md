@@ -13,7 +13,7 @@ A web app that turns a photo into the Indian passport size (35 x 45 mm).
 
 ## Run locally
 
-Needs Node.js and an AWS account.
+Needs Node.js 20 or newer and an AWS account.
 
 ```bash
 git clone https://github.com/subhasis-kalia-dev/PassportImgConverterIndia.git
@@ -36,13 +36,13 @@ Put these in `.env.local`. Never commit that file.
 | `AWS_S3_BUCKET` | The bucket for uploaded photos |
 | `UPLOADS_PER_MINUTE` | Optional. Uploads per visitor per minute, default `5` |
 | `UPLOADS_PER_DAY` | Optional. Total uploads per day, default `200` |
-| `TRUST_PROXY` | Optional. Set to `true` if the app runs behind a proxy or a host such as Vercel, so that visitors are told apart |
+| `TRUST_PROXY` | Optional. Set to `true` if the app runs behind a proxy, so that visitors are told apart. Not needed on Vercel |
 
 The address of the second bucket is written in `components/upload.jsx`. Change it to your own.
 
 ## Upload rules
 
-- JPEG and PNG only, up to 10 MB. The file's content is checked, not just its name.
+- JPEG and PNG only, up to 10 MB. Vercel's own limit is lower, about 4.5 MB. The file's content is checked, not just its name.
 - Each photo is stored under a random name.
 - Only this website's own pages can upload from a browser.
 - Upload limits are kept in memory per server process and reset on restart. On serverless hosting, where many processes can run, add a limit at the host or in AWS too.

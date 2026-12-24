@@ -19,12 +19,21 @@ export default function Upload() {
     const formData = new FormData();
     formData.append("file", file);
 
-    const res = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-
-    const data = await res.json();
+    setMessage("Uploading...");
+    let res, data;
+    try {
+      res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+      // The host can refuse a large photo itself, with a reply that is not JSON
+      data = await res.json().catch(() => ({
+        error: res.status === 413 ? "The photo is too large." : "Upload failed.",
+      }));
+    } catch {
+      setMessage("Upload failed. Check your connection and try again.");
+      return;
+    }
 
     if (res.ok) {
       setMessage(`Uploaded: ${data.originalname}`);
