@@ -17,7 +17,7 @@ This project implements a fully serverless, event-driven architecture to provide
 ### Key Features:
 
   * **Serverless Efficiency:** Utilizes AWS Lambda and S3 for cost-effective and auto-scaling image processing.
-  * **React User Interface:** A simple, modern frontend for effortless image selection and upload (referencing the [PassportImgConverterIndia](https://github.com/BlackRepper/PassportImgConverterIndia) repository).
+  * **React User Interface:** A simple, modern frontend for effortless image selection and upload (referencing the [PassportImgConverterIndia](https://github.com/subhasis-kalia-dev/PassportImgConverterIndia) repository).
   * **Automatic Trigger:** An **S3 event** triggers the Python processing function upon file upload.
   * **Indian Standard Compliance:** The Python Lambda function is specifically configured to output images in the required **$35\text{mm} \times 45\text{mm}$** dimensions.
   * **Instant Download:** The frontend actively monitors for the processed image in S3 and automatically initiates the download to the user's browser.
@@ -63,7 +63,7 @@ The entire workflow is automated, starting from the user's browser and ending wi
 
 ### 2\. React Frontend Integration
 
-The frontend (as found in the [linked repo](https://github.com/BlackRepper/PassportImgConverterIndia)) needs to be modified for the full E2E flow:
+The frontend (as found in the [linked repo](https://github.com/subhasis-kalia-dev/PassportImgConverterIndia)) needs to be modified for the full E2E flow:
 
 1.  **File Upload:** Implement the logic to directly upload the file to the S3 **Source Bucket** (preferably using **AWS Cognito** for temporary credentials or a pre-signed PUT URL).
 2.  **Start Polling:** Immediately after the S3 upload succeeds, the React component must enter a loop (polling) that repeatedly checks the **Destination Bucket** for the new file using the predictable key (e.g., `processed/{original_filename}`).
